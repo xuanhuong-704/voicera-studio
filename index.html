@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VOICERA - Hệ Thống Dịch Ngôn Ngữ Dân Tộc Tây Bắc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f0e0d;--ink2:#3d3a36;--ink3:#8a8480;
+  --paper:#faf8f5;--paper2:#f2ede7;--paper3:#e8e2d9;
+  --moss:#1b4d3e;--moss2:#2d6a4f;--moss-light:#d8f3dc;
+  --clay:#c9502a;--gold:#c9962a;--sky:#2a6ec9;
+  --border:#ddd8d0;--border2:#c8c0b4;
+  --radius:16px;--radius-sm:10px;
+  --shadow:0 4px 24px rgba(0,0,0,0.06);
+  --shadow-lg:0 8px 48px rgba(0,0,0,0.1);
+  --font-display:'Syne',sans-serif;
+  --font-body:'Instrument Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--paper);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+
+/* GRAIN OVERLAY */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:0.35;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:64px;background:rgba(250,248,245,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-brand{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.nav-brand-mark{width:36px;height:36px;border-radius:10px;background:var(--moss);display:grid;place-items:center;font-size:18px;}
+.nav-brand-name{font-family:var(--font-display);font-size:19px;font-weight:800;letter-spacing:-0.5px;color:var(--ink);}
+.nav-brand-name em{color:var(--gold);font-style:normal;}
+.nav-tabs{display:flex;gap:2px;background:var(--paper2);border-radius:12px;padding:3px;}
+.nav-tab{padding:7px 16px;border-radius:9px;font-size:13px;font-weight:500;color:var(--ink3);background:none;border:none;cursor:pointer;transition:all .2s;font-family:var(--font-body);}
+.nav-tab.active,.nav-tab:hover{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,0.08);}
+.nav-tab.active{color:var(--moss);font-weight:600;}
+
+/* PAGES */
+.page{display:none;animation:pageIn .35s ease both;}
+.page.active{display:block;}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== HOME PAGE ===== */
+.hero{min-height:calc(100vh - 64px);display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative;overflow:hidden;}
+.hero-left{padding:4rem 3rem 4rem 3.5rem;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--moss);text-transform:uppercase;letter-spacing:2px;margin-bottom:1.5rem;}
+.hero-kicker-dot{width:6px;height:6px;border-radius:50%;background:var(--moss);animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero-h1{font-family:var(--font-display);font-size:clamp(2.8rem,4.5vw,4rem);font-weight:800;line-height:1.1;letter-spacing:-1.5px;margin-bottom:1.5rem;color:var(--ink);}
+.hero-h1 .line2{color:var(--clay);font-style:italic;font-weight:700;}
+.hero-p{font-size:16px;color:var(--ink2);line-height:1.75;max-width:460px;margin-bottom:2.5rem;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-moss{padding:13px 28px;border-radius:12px;background:var(--moss);color:#fff;font-size:14px;font-weight:600;border:none;cursor:pointer;transition:all .2s;font-family:var(--font-body);}
+.btn-moss:hover{background:var(--moss2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(27,77,62,0.25);}
+.btn-outline{padding:13px 28px;border-radius:12px;background:transparent;color:var(--ink);font-size:14px;font-weight:500;border:1.5px solid var(--border2);cursor:pointer;transition:all .2s;font-family:var(--font-body);}
+.btn-outline:hover{background:var(--paper2);border-color:var(--ink2);}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);}
+.h-stat-n{font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--moss);}
+.h-stat-l{font-size:12px;color:var(--ink3);margin-top:2px;}
+
+/* HERO RIGHT - Visual mosaic */
+.hero-right{position:relative;background:var(--paper2);overflow:hidden;border-left:1px solid var(--border);}
+.hero-mosaic{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:4px;padding:4px;}
+.mosaic-cell{border-radius:8px;overflow:hidden;position:relative;}
+.mosaic-cell img{width:100%;height:100%;object-fit:cover;filter:saturate(0.9) contrast(1.02);}
+.mosaic-cell.tall{grid-row:span 2;}
+.mosaic-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.5),transparent 60%);display:flex;align-items:flex-end;padding:12px;}
+.mosaic-tag{font-size:11px;font-weight:600;color:#fff;background:rgba(15,14,13,0.6);backdrop-filter:blur(6px);padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.15);}
+.hero-float-card{position:absolute;bottom:2rem;right:2rem;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:12px;z-index:10;animation:floatUp 3s ease-in-out infinite;border:1px solid var(--border);}
+@keyframes floatUp{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.hfc-icon{width:40px;height:40px;border-radius:10px;background:var(--moss-light);display:grid;place-items:center;font-size:20px;}
+.hfc-title{font-size:13px;font-weight:600;color:var(--ink);}
+.hfc-sub{font-size:11px;color:var(--ink3);}
+
+/* LANG STRIP */
+.lang-strip{background:var(--paper2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2rem 2.5rem;}
+.strip-label{font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:2px;margin-bottom:1.2rem;}
+.lang-pills{display:flex;gap:10px;flex-wrap:wrap;}
+.lang-pill-btn{display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:50px;border:1.5px solid var(--border);background:#fff;cursor:pointer;transition:all .2s;font-family:var(--font-body);pointer-events:auto !important;}
+.lang-pill-btn:hover,.lang-pill-btn.active{border-color:var(--moss);background:var(--moss-light);box-shadow:0 2px 8px rgba(0,0,0,0.02);}
+.lpb-emoji{font-size:20px;}
+.lpb-name{font-size:14px;font-weight:600;color:var(--ink);text-align:left;}
+.lpb-region{font-size:11px;color:var(--ink3);display:block;font-weight:400;}
+.lang-pill-btn.active .lpb-name{color:var(--moss);}
+
+/* ===== TRANSLATE PAGE ===== */
+.translate-shell{max-width:960px;margin:0 auto;padding:3rem 2rem;}
+.t-header{margin-bottom:2rem;}
+.t-header h2{font-family:var(--font-display);font-size:2rem;font-weight:800;letter-spacing:-1px;}
+.t-header p{font-size:14px;color:var(--ink3);margin-top:6px;}
+
+/* INPUT MODE SWITCHER */
+.mode-switcher{display:flex;gap:8px;margin-bottom:1.5rem;}
+.mode-btn{display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:50px;border:1.5px solid var(--border);background:#fff;font-size:13px;font-weight:600;color:var(--ink3);cursor:pointer;transition:all .2s;font-family:var(--font-body);pointer-events:auto !important;}
+.mode-btn.active{background:var(--moss);color:#fff;border-color:var(--moss);}
+.mode-btn:hover:not(.active){border-color:var(--border2);color:var(--ink);}
+
+/* INPUT PANELS */
+.input-mode{display:none;}
+.input-mode.active{display:block;}
+
+/* TEXT MODE */
+.t-box{display:grid;grid-template-columns:1fr auto 1fr;gap:0;background:#fff;border-radius:var(--radius);border:1.5px solid var(--border);overflow:hidden;box-shadow:var(--shadow);position:relative;z-index:10;}
+.t-panel{padding:20px;position:relative;}
+.t-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.t-lang-label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);}
+.t-lang-dot{width:9px;height:9px;border-radius:50%;}
+.t-panel textarea{width:100%;min-height:130px;border:none;outline:none;font-size:16px;color:var(--ink);font-family:var(--font-body);resize:none;line-height:1.65;background:transparent;pointer-events:auto !important;}
+.t-panel textarea::placeholder{color:var(--ink3);}
+.t-output-area{min-height:130px;font-size:16px;line-height:1.65;color:var(--ink3);font-style:italic;white-space:pre-line;}
+.t-output-area.has{color:var(--moss);font-style:normal;font-weight:500;}
+.t-divider{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;background:var(--paper2);border-left:1.5px solid var(--border);border-right:1.5px solid var(--border);}
+.swap-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border);background:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:all .2s;color:var(--ink3);pointer-events:auto !important;}
+.swap-btn:hover{border-color:var(--moss);color:var(--moss);transform:rotate(180deg);}
+.t-footer{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1.5px solid var(--border);background:var(--paper);border-radius:0 0 var(--radius) var(--radius);position:relative;z-index:10;}
+.t-foot-acts{display:flex;gap:6px;}
+.t-act{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:#fff;font-size:12px;font-weight:500;color:var(--ink3);cursor:pointer;transition:all .2s;font-family:var(--font-body);pointer-events:auto !important;}
+.t-act:hover{border-color:var(--moss);color:var(--moss2);}
+.t-char{font-size:11px;color:var(--ink3);}
+.big-translate-btn{width:100%;margin-top:12px;padding:14px;border-radius:12px;background:var(--moss);color:#fff;font-size:15px;font-weight:700;border:none;cursor:pointer;font-family:var(--font-display);letter-spacing:0.2px;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:10px;pointer-events:auto !important;position:relative;z-index:10;}
+.big-translate-btn:hover{background:var(--moss2);}
+
+/* VOICE MODE */
+.voice-zone{background:#fff;border-radius:var(--radius);border:1.5px solid var(--border);box-shadow:var(--shadow);padding:3rem 2rem;text-align:center;position:relative;z-index:10;}
+.voice-btn{width:90px;height:90px;border-radius:50%;background:var(--moss);border:none;cursor:pointer;display:grid;place-items:center;font-size:36px;margin:0 auto 1.5rem;position:relative;transition:all .2s;pointer-events:auto !important;color:white;}
+.voice-btn::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--moss);opacity:0;transition:all .2s;}
+.voice-btn.recording{background:var(--clay);animation:voicePulse 1.5s ease-in-out infinite;}
+.voice-btn.recording::before{opacity:0.4;animation:voiceRing 1.5s ease-in-out infinite;}
+@keyframes voicePulse{0%,100%{transform:scale(1);}50%{transform:scale(1.04);}}
+@keyframes voiceRing{0%,100%{transform:scale(1);opacity:0.4;}50%{transform:scale(1.25);opacity:0;}}
+.voice-label{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+.voice-sub{font-size:13px;color:var(--ink3);}
+.voice-transcript{background:var(--paper2);border-radius:12px;padding:16px;margin-top:1.5rem;text-align:left;font-size:15px;color:var(--ink);line-height:1.65;min-height:60px;border:1px solid var(--border);}
+.voice-result{background:var(--moss-light);border-radius:12px;padding:16px;margin-top:12px;text-align:left;font-size:15px;color:var(--moss);font-weight:600;line-height:1.65;display:none;border:1px solid var(--moss2);}
+.voice-result.show{display:block;}
+.voice-controls{display:flex;gap:10px;justify-content:center;margin-top:1.5rem;}
+
+/* IMAGE MODE */
+.image-zone{background:#fff;border-radius:var(--radius);border:2px dashed var(--border2);box-shadow:var(--shadow);overflow:hidden;position:relative;z-index:10;}
+.image-drop{padding:3.5rem 2rem;text-align:center;cursor:pointer;transition:background .2s;pointer-events:auto !important;}
+.image-drop:hover{background:var(--paper2);}
+.image-drop-icon{font-size:44px;margin-bottom:1rem;}
+.image-drop-title{font-size:16px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+.image-drop-sub{font-size:13px;color:var(--ink3);}
+.image-preview-wrap{display:none;padding:1.5rem;}
+.image-preview-wrap.show{display:block;}
+.image-preview{width:100%;max-height:300px;object-fit:contain;border-radius:10px;background:var(--paper2);margin-bottom:15px;}
+.image-extracted{background:var(--paper2);border-radius:12px;padding:14px;font-size:14px;color:var(--ink2);line-height:1.65;border:1px solid var(--border);}
+.image-translated{background:var(--moss-light);border-radius:12px;padding:14px;margin-top:10px;font-size:14px;color:var(--moss);font-weight:600;line-height:1.65;display:none;border:1px solid var(--moss2);}
+.image-translated.show{display:block;}
+.image-actions{display:flex;gap:8px;padding:0 1.5rem 1.5rem;}
+
+/* AI LOADING */
+.ai-loading{display:none;align-items:center;gap:10px;font-size:13px;color:var(--ink3);font-style:italic;margin-top:10px;}
+.ai-loading.show{display:flex;}
+.dots{display:flex;gap:4px;}
+.dots span{width:6px;height:6px;border-radius:50%;background:var(--moss);animation:db 1.2s ease-in-out infinite;}
+.dots span:nth-child(2){animation-delay:.2s;}
+.dots span:nth-child(3){animation-delay:.4s;}
+@keyframes db{0%,80%,100%{transform:scale(0);}40%{transform:scale(1);}}
+
+/* PHRASE CHIPS */
+.chips-section{margin-top:2.5rem;}
+.chips-head{font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;}
+.chips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;}
+.chip-card{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:all .2s;pointer-events:auto !important;}
+.chip-card:hover{border-color:var(--moss);background:var(--moss-light);transform:translateY(-1px);}
+.chip-vi{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;}
+.chip-native{font-size:12px;color:var(--moss);font-weight:500;}
+
+/* ===== LEARN PAGE ===== */
+.learn-shell{max-width:860px;margin:0 auto;padding:3rem 2rem;}
+.learn-tabs{display:flex;gap:8px;margin-bottom:2rem;flex-wrap:wrap;}
+.l-tab{padding:9px 20px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--ink3);transition:all .2s;font-family:var(--font-body);pointer-events:auto !important;}
+.l-tab.active{background:var(--moss);color:#fff;border-color:var(--moss);}
+.word-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:16px 20px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;transition:all .2s;}
+.word-card:hover{border-color:var(--border2);box-shadow:0 2px 8px rgba(0,0,0,0.02);}
+.wc-ki{font-size:15px;font-weight:700;color:var(--ink);}
+.wc-native{font-size:14px;color:var(--moss);font-weight:600;margin-top:3px;}
+.wc-ph{font-size:12px;color:var(--ink3);margin-top:2px;font-style:italic;}
+.wc-uses{font-size:11px;color:var(--ink3);text-align:right;}
+.wc-bar{background:var(--paper2);border-radius:4px;height:5px;width:80px;margin-top:6px;overflow:hidden;}
+.wc-bar-fill{background:var(--moss2);height:5px;border-radius:4px;width:0;transition:width 0.8s ease;}
+.new-tag{font-size:10px;font-weight:700;color:var(--clay);background:#fde8e2;padding:2px 8px;border-radius:6px;display:inline-block;margin-bottom:4px;}
+
+.learn-prompt{background:var(--paper2);border-radius:12px;padding:16px;margin-top:1.5rem;display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);}
+.lp-icon{font-size:22px;flex-shrink:0;}
+.lp-text{font-size:13px;color:var(--ink2);line-height:1.65;}
+.learn-lang-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem;}
+.ll-btn{padding:8px 18px;border-radius:20px;border:1.5px solid var(--border);background:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font-body);color:var(--ink3);pointer-events:auto !important;}
+.ll-btn.active{background:var(--moss-light);border-color:var(--moss);color:var(--moss);}
+
+/* ===== COMMUNITY PAGE ===== */
+.comm-shell{max-width:760px;margin:0 auto;padding:3rem 2rem;}
+.post{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:14px;box-shadow:var(--shadow);}
+.post-top{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;flex-shrink:0;color:white;}
+.post-name{font-size:14px;font-weight:700;color:var(--ink);}
+.post-info{font-size:12px;color:var(--ink3);}
+.post-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;margin-left:6px;background:var(--paper2);color:var(--ink2);}
+.post-body{font-size:15px;color:var(--ink);line-height:1.7;margin-bottom:12px;}
+.post-trans{background:var(--moss-light);border-radius:10px;padding:12px 14px;border-left:3px solid var(--moss);font-size:13px;color:var(--moss);line-height:1.6;font-weight:500;}
+.post-acts{display:flex;gap:16px;margin-top:14px;border-top:1px solid var(--paper2);padding-top:12px;}
+.post-act{font-size:12px;color:var(--ink3);cursor:pointer;display:flex;align-items:center;gap:5px;background:none;border:none;font-family:var(--font-body);transition:color .2s;pointer-events:auto !important;}
+.post-act:hover{color:var(--moss);}
+
+/* ===== ABOUT PAGE ===== */
+.about-shell{max-width:900px;margin:0 auto;padding:3rem 2rem;}
+.about-hero{background:var(--moss);border-radius:var(--radius);padding:3.5rem 3rem;color:#fff;margin-bottom:2rem;position:relative;overflow:hidden;}
+.about-hero::before{content:'VOICERA';font-family:var(--font-display);font-size:7.5rem;font-weight:800;position:absolute;right:-1rem;bottom:-1.5rem;opacity:0.05;white-space:nowrap;letter-spacing:-4px;}
+.about-hero h2{font-family:var(--font-display);font-size:2.2rem;font-weight:800;letter-spacing:-1px;margin-bottom:1rem;}
+.about-hero p{font-size:15px;opacity:0.85;line-height:1.75;max-width:520px;}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:2.5rem;}
+.feat-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:22px;transition:all .2s;}
+.feat-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:var(--shadow);}
+.fc-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:14px;}
+.fc-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.fc-desc{font-size:13px;color:var(--ink3);line-height:1.65;}
+.lang-showcase{display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.ls-row{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--border);transition:background .2s;}
+.ls-row:last-child{border-bottom:none;}
+.ls-row:hover{background:var(--paper2);}
+.ls-emoji{font-size:24px;}
+.ls-name{font-size:14px;font-weight:700;color:var(--ink);}
+.ls-info{font-size:12px;color:var(--ink3);}
+.ls-count{margin-left:auto;font-size:13px;color:var(--moss);font-weight:700;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;min-height:auto;}
+  .hero-right{display:none;}
+  .hero-left{padding:3rem 1.5rem;}
+  nav{padding:0 1.2rem;}
+  .nav-tabs{display:none;}
+  .t-box{grid-template-columns:1fr;}
+  .t-divider{flex-direction:row;padding:6px 0;border:none;border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);}
+  .feat-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand" onclick="goPage('home')">
+    <div class="nav-brand-mark">🏔️</div>
+    <div class="nav-brand-name">VOICE<em>RA</em></div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="goPage('home',this)">Trang chủ</button>
+    <button class="nav-tab" onclick="goPage('translate',this)">Dịch thuật</button>
+    <button class="nav-tab" onclick="goPage('learn',this)">Học tập</button>
+    <button class="nav-tab" onclick="goPage('community',this)">Cộng đồng</button>
+    <button class="nav-tab" onclick="goPage('about',this)">Hệ thống AI</button>
+  </div>
+  <button class="btn-moss" style="font-size:13px;padding:9px 18px;" onclick="goPage('translate',document.querySelectorAll('.nav-tab')[1])">Dịch ngay →</button>
+</nav>
+
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-kicker"><span class="hero-kicker-dot"></span> Dự án tiếng nói Tây Bắc v1.0</div>
+      <h1 class="hero-h1">Bản sắc vùng cao<br>giao thoa cùng<br><span class="line2">Công nghệ AI</span></h1>
+      <p class="hero-p">Hệ thống dịch thuật thông minh đa phương thức hỗ trợ giao tiếp ngữ âm, chữ viết và hình ảnh giữa tiếng Phổ thông và 5 ngôn ngữ dân tộc Tây Bắc — Đồng hành cùng phát triển giao thương và bảo tồn di sản.</p>
+      <div class="hero-actions">
+        <button class="btn-moss" onclick="goPage('translate',document.querySelectorAll('.nav-tab')[1])">🎙 Thử dịch ngay</button>
+        <button class="btn-outline" onclick="goPage('about',document.querySelectorAll('.nav-tab')[4])">Kiến trúc AI</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="h-stat-n">5</div><div class="h-stat-l">Ngôn ngữ Tây Bắc</div></div>
+        <div><div class="h-stat-n">3</div><div class="h-stat-l">Chế độ nhận dạng</div></div>
+        <div><div class="h-stat-n">100%</div><div class="h-stat-l">Xử lý tự động</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-mosaic">
+        <div class="mosaic-cell tall">
+          <img src="https://images.unsplash.com/photo-1621244098867-08b5e90d3362?w=500&q=80" alt="Người H Mông"/>
+          <div class="mosaic-overlay"><span class="mosaic-tag">🏔️ H'Mông · Lào Cai</span></div>
+        </div>
+        <div class="mosaic-cell">
+          <img src="https://images.unsplash.com/photo-1620619767323-b95a89183081?w=500&q=80" alt="Ruộng bậc thang Tây Bắc"/>
+          <div class="mosaic-overlay"><span class="mosaic-tag">🌿 Thái · Sơn La</span></div>
+        </div>
+        <div class="mosaic-cell">
+          <img src="https://images.unsplash.com/photo-1508873696983-2df5199e4009?w=500&q=80" alt="Bản làng Tây Bắc"/>
+          <div class="mosaic-overlay"><span class="mosaic-tag">🏡 Tày · Yên Bái</span></div>
+        </div>
+        <div class="mosaic-cell">
+          <img src="https://images.unsplash.com/photo-1583244532610-2a234e7c3eca?w=500&q=80" alt="Chợ phiên vùng cao"/>
+          <div class="mosaic-overlay"><span class="mosaic-tag">🎒 Dao · Hà Giang</span></div>
+        </div>
+        <div class="mosaic-cell">
+          <img src="https://images.unsplash.com/photo-1605538032432-a9f0c8d9baac?w=500&q=80" alt="Văn hóa vùng cao"/>
+          <div class="mosaic-overlay"><span class="mosaic-tag">🪵 Mường · Hòa Bình</span></div>
+        </div>
+      </div>
+      <div class="hero-float-card">
+        <div class="hfc-icon">🧠</div>
+        <div><div class="hfc-title">Mô hình AI chuyên sâu</div><div class="hfc-sub">Nhận diện tiếng bản địa chuẩn xác</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lang-strip">
+    <div class="strip-label">Hệ thống ngôn ngữ được tích hợp</div>
+    <div class="lang-pills" id="home-lang-pills"></div>
+  </div>
+
+  <div style="padding:4rem 2.5rem;max-width:960px;margin:0 auto;">
+    <div class="feat-grid">
+      <div class="feat-card"><div class="fc-icon" style="background:#e8f5e9; color:#2e7d32;">🎙️</div><div class="fc-title">Dịch âm thanh hai chiều</div><div class="fc-desc">Nhận diện lời nói trực tiếp từ hội thoại chợ phiên, biên dịch nhanh chóng sang văn bản kèm tiếng đọc bản địa mẫu.</div></div>
+      <div class="feat-card"><div class="fc-icon" style="background:#fff3e0; color:#ef6c00;">📷</div><div class="fc-title">Quét ảnh & Nhận diện chữ</div><div class="fc-desc">Chụp ảnh văn bản giấy tờ, nhãn mác nông sản hoặc bảng hiệu du lịch, trích xuất dữ liệu chữ để dịch tức thời.</div></div>
+      <div class="feat-card"><div class="fc-icon" style="background:#e3f2fd; color:#1565c0;">📝</div><div class="fc-title">Văn bản & Phiên âm chuẩn</div><div class="fc-desc">Hỗ trợ gõ text có dấu hoặc không dấu, tự động phân tích ngữ pháp và hiển thị ký tự Latinh quốc tế (KPA) để hỗ trợ phát âm.</div></div>
+      <div class="feat-card"><div class="fc-icon" style="background:#ede7f6; color:#651fff;">🗂️</div><div class="fc-title">Số hóa & Bảo tồn di sản</div><div class="fc-desc">Mỗi câu dịch được tự động phân loại, kiểm định ngữ nghĩa và tích hợp vào kho từ vựng cá nhân phục vụ học tập lâu dài.</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="page-translate" class="page">
+  <div class="translate-shell">
+    <div class="t-header">
+      <h2>Trung tâm dịch thuật AI</h2>
+      <p>Hỗ trợ tương tác đa phương thức mượt mà trên môi trường máy tính và thiết bị di động</p>
+    </div>
+
+    <div class="lang-strip" style="border-radius:var(--radius);margin-bottom:1.5rem;padding:1.2rem 1.5rem;">
+      <div class="strip-label" style="margin-bottom:10px;">Cấu hình ngôn ngữ đích</div>
+      <div class="lang-pills" id="t-lang-pills"></div>
+    </div>
+
+    <div class="mode-switcher">
+      <button class="mode-btn active" onclick="setMode('text',this)"><span class="mode-icon">📝</span> Dịch văn bản</button>
+      <button class="mode-btn" onclick="setMode('voice',this)"><span class="mode-icon">🎙️</span> Dịch giọng nói</button>
+      <button class="mode-btn" onclick="setMode('image',this)"><span class="mode-icon">📷</span> Trích xuất hình ảnh</button>
+    </div>
+
+    <div id="mode-text" class="input-mode active">
+      <div class="t-box">
+        <div class="t-panel">
+          <div class="t-panel-head">
+            <div class="t-lang-label" id="src-title-label"><div class="t-lang-dot" style="background:#1b4d3e;"></div> Tiếng Phổ thông (Kinh)</div>
+          </div>
+          <textarea id="t-input" placeholder="Nhập từ hoặc câu cần biên dịch giao tiếp..." oninput="updateCount()" maxlength="500"></textarea>
+          <div class="ai-loading" id="loading-text"><span>Mô hình AI đang tính toán bản dịch</span><div class="dots"><span></span><span></span><span></span></div></div>
+        </div>
+        <div class="t-divider"><button class="swap-btn" onclick="swapDir()" title="Đảo ngược chiều dịch">⇄</button></div>
+        <div class="t-panel">
+          <div class="t-panel-head">
+            <div class="t-lang-label"><div class="t-lang-dot" style="background:#c9502a;"></div> <span id="tgt-name">H'Mông</span></div>
+          </div>
+          <div class="t-output-area" id="t-output">Bản dịch ngôn ngữ bản địa sẽ hiển thị tại đây...</div>
+        </div>
+      </div>
+      <div class="t-footer">
+        <span class="t-char" id="char-count">0 / 500</span>
+        <div class="t-foot-acts">
+          <button class="t-act" onclick="speakOutput()">🔊 Phát âm mẫu</button>
+          <button class="t-act" onclick="copyOutput()">📋 Sao chép</button>
+          <button class="t-act" onclick="savePhrase()">🔖 Lưu sổ tay</button>
+        </div>
+      </div>
+      <button class="big-translate-btn" onclick="doTextTranslate()">🌐 Thực hiện dịch thuật</button>
+
+      <div class="chips-section">
+        <div class="chips-head">Gợi ý giao tiếp thương mại / Chợ phiên vùng cao</div>
+        <div class="chips-grid" id="phrase-chips"></div>
+      </div>
+    </div>
+
+    <div id="mode-voice" class="input-mode">
+      <div class="voice-zone">
+        <button class="voice-btn" id="voice-btn" onclick="toggleVoice()">🎙️</button>
+        <div class="voice-label" id="voice-label">Nhấn vào micro để bắt đầu thu âm</div>
+        <div class="voice-sub" id="voice-sub">Hệ thống tự nhận diện ngữ âm đầu vào</div>
+        <div class="ai-loading" id="loading-voice" style="justify-content:center; margin-top:15px;"><span>Đang xử lý sóng âm thanh</span><div class="dots"><span></span><span></span><span></span></div></div>
+        <div class="voice-transcript" id="voice-transcript" style="display:none;"></div>
+        <div class="voice-result" id="voice-result"></div>
+        <div class="voice-controls">
+          <button class="t-act" id="voice-translate-btn" style="display:none;" onclick="doVoiceTranslate()">🌐 Thực hiện biên dịch</button>
+          <button class="t-act" onclick="clearVoice()">🗑 Hủy bỏ</button>
+        </div>
+      </div>
+      <div class="chips-section">
+        <div class="chips-head">Bấm vào câu mẫu bên dưới để kiểm tra nhận diện giọng nói</div>
+        <div class="chips-grid" id="voice-chips"></div>
+      </div>
+    </div>
+
+    <div id="mode-image" class="input-mode">
+      <div class="image-zone">
+        <div class="image-drop" id="image-drop" onclick="document.getElementById('img-input').click()">
+          <div class="image-drop-icon">📷</div>
+          <div class="image-drop-title">Tải ảnh hoặc chụp nhãn mác nông sản</div>
+          <div class="image-drop-sub">Kéo thả ảnh hoặc click để chọn tệp từ máy tính</div>
+          <input type="file" id="img-input" accept="image/*" style="display:none;" onchange="handleImage(this)">
+        </div>
+        <div class="image-preview-wrap" id="img-preview-wrap">
+          <img id="img-preview" class="image-preview" src="" alt="Preview"/>
+          <div class="ai-loading" id="loading-image" style="margin-bottom: 15px;"><span>Hệ thống OCR đang bóc tách ký tự trong ảnh</span><div class="dots"><span></span><span></span><span></span></div></div>
+          <div class="image-extracted" id="img-extracted">
+            <span style="font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:1px;">Văn bản gốc trích xuất được:</span><br>
+            <span id="img-extracted-text" style="font-style:italic;color:var(--ink3);">Vui lòng bấm nút dịch ảnh bên dưới...</span>
+          </div>
+          <div class="image-translated" id="img-translated">
+            <span style="font-size:11px;font-weight:700;color:var(--moss);text-transform:uppercase;letter-spacing:1px;">Bản dịch kết quả:</span><br>
+            <span id="img-translated-text"></span>
+          </div>
+        </div>
+        <div class="image-actions" id="img-actions" style="display:none;">
+          <button class="btn-moss" style="flex:1;font-size:14px;padding:12px;" onclick="doImageTranslate()">🌐 Dịch văn bản trong ảnh</button>
+          <button class="t-act" onclick="resetImage()">🗑 Xoá ảnh</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-learn" class="page">
+  <div class="learn-shell">
+    <div class="t-header">
+      <h2>Sổ tay từ vựng bản địa</h2>
+      <p>Lưu trữ và phân tích mức độ ghi nhớ từ ngữ bản sắc của các dân tộc</p>
+    </div>
+    <div class="learn-lang-row" id="learn-lang-row"></div>
+    <div class="learn-tabs">
+      <button class="l-tab active" onclick="switchLearn('vocab',this)">📚 Từ vựng cơ bản</button>
+      <button class="l-tab" onclick="switchLearn('patterns',this)">🔤 Hội thoại thông dụng</button>
+      <button class="l-tab" onclick="switchLearn('market',this)">🛒 Thuật ngữ giao thương</button>
+    </div>
+    <div id="lp-vocab">
+      <div id="word-list"></div>
+      <div class="learn-prompt">
+        <div class="lp-icon">💡</div>
+        <div class="lp-text">Mẹo nhỏ: Khi bạn nhấn nút <strong>"Lưu sổ tay"</strong> ở trang dịch thuật, các mục từ mới sẽ tự động cập nhật vào danh sách này để theo dõi tiến độ học tập hằng ngày.</div>
+      </div>
+    </div>
+    <div id="lp-patterns" style="display:none;"><div id="pattern-list"></div></div>
+    <div id="lp-market" style="display:none;"><div id="market-list"></div></div>
+  </div>
+</div>
+
+<div id="page-community" class="page">
+  <div class="comm-shell">
+    <div class="t-header">
+      <h2>Bảng tin cộng đồng Tây Bắc</h2>
+      <p>Không gian giao lưu văn hóa giữa các bản làng — Tự động đồng bộ dịch thuật</p>
+    </div>
+    <div id="comm-feed"></div>
+  </div>
+</div>
+
+<div id="page-about" class="page">
+  <div class="about-shell">
+    <div class="about-hero">
+      <h2>Thu hẹp khoảng cách bằng Công nghệ thông minh</h2>
+      <p>VOICERA được xây dựng dựa trên mục tiêu gì thức hóa kho tàng ngôn ngữ bản địa không để bị mai một, đồng thời thúc đẩy giao thương kinh tế vùng cao bình đẳng và thuận tiện.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="fc-icon" style="background:#e8f5e9; color:#2e7d32;">🏔️</div><div class="fc-title">Gìn giữ di sản vùng cao</div><div class="fc-desc">Thu thập và số hóa các ngôn ngữ chưa có chữ viết phổ biến rộng rãi bằng công nghệ ghi âm chuyên sâu.</div></div>
+      <div class="feat-card"><div class="fc-icon" style="background:#fde8d8; color:#e65100;">🛒</div><div class="fc-title">Kinh tế số Chợ phiên</div><div class="fc-desc">Xóa bỏ hoàn toàn rào cản mặc cả, thương thảo giá cả nông sản giữa thương lái và đồng bào bản địa.</div></div>
+      <div class="feat-card"><div class="fc-icon" style="background:#e3f2fd; color:#0d47a1;">⚡</div><div class="fc-title">Thuật toán xử lý tức thì</div><div class="fc-desc">Cấu trúc hóa dữ liệu ngôn ngữ gọn nhẹ để có thể chạy mượt mà trên các dòng máy cấu hình thấp.</div></div>
+      <div class="feat-card"><div class="fc-icon" style="background:#ede7f6; color:#4a148c;">🤝</div><div class="fc-title">Đoàn kết các bản làng</div><div class="fc-desc">Kết nối thông suốt giao tiếp giữa các cộng đồng dân tộc anh em cư trú đan xen tại vùng cao Tây Bắc.</div></div>
+    </div>
+    <div class="strip-label" style="margin-bottom:1rem;">Chi tiết độ phủ kho dữ liệu</div>
+    <div class="lang-showcase" id="about-lang-showcase"></div>
+  </div>
+</div>
+
+<script>
+// 1. DỮ LIỆU CHUẨN CỦA 5 NGÔN NGỮ TÂY BẮC
+const languages = [
+  { id: 'hmong', name: "H'Mông", native: "Lư Mông", emoji: "🏔️", region: "Lào Cai, Hà Giang, Sơn La", count: "12,500 từ" },
+  { id: 'thai', name: "Thái (Đen)", native: "Tay Đăm", emoji: "🌿", region: "Sơn La, Điện Biên", count: "14,200 từ" },
+  { id: 'dao', name: "Dao (Tuyển)", native: "Kìm Miền", emoji: "🎒", region: "Hà Giang, Lào Cai", count: "9,800 từ" },
+  { id: 'tay', name: "Tày", native: "Tiếng Tày", emoji: "🏡", region: "Cao Bằng, Lạng Sơn, Yên Bái", count: "15,100 từ" },
+  { id: 'muong', name: "Mường", native: "Thiếng Mường", emoji: "🪵", region: "Hòa Bình, Thanh Hóa", count: "11,600 từ" }
+];
+
+// Cơ sở dữ liệu mẫu hỗ trợ tính năng dịch thông minh đa phương thức
+const translationDB = {
+  'hmong': {
+    dict: {
+      "xin chào": "Khuô hệ / Cháo lề",
+      "bao nhiêu tiền": "Thấu lỳ thia",
+      "cái này bao nhiêu tiền": "Tơ bưu thấu lỳ thia",
+      "đắt quá": "Quốc lỳ / Đắt lỳ",
+      "cảm ơn": "Uô chế / Uô jê",
+      "gà bản": "Khua jông",
+      "gạo nếp tú lệ": "Blê nơ nương",
+      "chợ phiên": "Sơ lù",
+      "tôi muốn mua cái này": "Cư cư mua tơ bưu này",
+      "đường lên bản xa không": "Cơ lù lầu jông cự lỳ khú",
+      "chúc mừng năm mới": "Nhông nhông tết lề",
+      "nông sản sạch": "Nhông xông jông"
+    },
+    chips: [
+      { vi: "Xin chào", native: "Khuô hệ" },
+      { vi: "Cái này bao nhiêu tiền", native: "Tơ bưu thấu lỳ thia" },
+      { vi: "Đắt quá, bớt không", native: "Quốc lỳ, thấu bưu" },
+      { vi: "Cảm ơn nhiều nhé", native: "Uô chế jông lỳ" }
+    ],
+    ocr: {
+      input: "NÔNG SẢN SẠCH TÂY BẮC",
+      output: "Nhông xông jông Tây Bắc\n(Nông sản tươi ngon bản làng)"
+    },
+    audio: {
+      text: "Tôi muốn mua con gà bản này",
+      result: "Cư cư mua khua jông này"
+    },
+    vocab: [
+      { vi: "Trời mưa", native: "Khuô lầu", ph: "Khu-a lâu", pct: 90 },
+      { vi: "Ăn cơm", native: "Mông blê", ph: "Mông blê", pct: 75 },
+      { vi: "Đi chơi", native: "Mông uô sờ", ph: "Mông u-o sờ", pct: 40 }
+    ],
+    patterns: [
+      { vi: "Bạn tên là gì?", native: "Cơ bưu thấu lỳ bê?", ph: "Cơ bưu thấu lỳ bê?", pct: 85 },
+      { vi: "Nhà bạn ở đâu?", native: "Cơ uô tơ lầu?", ph: "Cơ u-o tơ lâu?", pct: 60 }
+    ],
+    market: [
+      { vi: "Mua bán sỉ lẻ", native: "Mua khua sỉ lẻ", ph: "Mua khua sỉ lẻ", pct: 95 }
+    ]
+  },
+  'thai': {
+    dict: {
+      "xin chào": "Chôm hảnh / Khắp t้อน",
+      "bao nhiêu tiền": "Căm bấu thầu đà",
+      "cái này bao nhiêu tiền": "An nị thầu đà",
+      "đắt quá": "Cạ pha lăng",
+      "cảm ơn": "Chôm chứa / Khắp chất",
+      "gà bản": "Cai bản",
+      "gạo nếp tú lệ": "Khẩu nịu tú lệ",
+      "chợ phiên": "Chợ póng / Khám póng",
+      "tôi muốn mua cái này": "Hào bấu mua an nị",
+      "đường lên bản xa không": "Tang khửn bản cài bấu",
+      "chúc mừng năm mới": "Chôm hảnh pị hủn",
+      "nông sản sạch": "Phắc cỏm chôm"
+    },
+    chips: [
+      { vi: "Xin chào", native: "Chôm hảnh" },
+      { vi: "Cái này bao nhiêu tiền", native: "An nị thầu đà" },
+      { vi: "Đắt quá, giảm giá đi", native: "Cạ pha lăng, bớt hảnh" },
+      { vi: "Cảm ơn chủ quán", native: "Chôm chứa chủ quán" }
+    ],
+    ocr: {
+      input: "NÔNG SẢN SẠCH TÂY BẮC",
+      output: "Phắc cỏm chôm Tây Bắc\n(Rau quả sạch vùng cao)"
+    },
+    audio: {
+      text: "Tôi muốn mua con gà bản này",
+      result: "Hào bấu mua cai bản nị"
+    },
+    vocab: [
+      { vi: "Nước uống", native: "Nặm tòng", ph: "Nặm tòng", pct: 95 },
+      { vi: "Đi ngủ", native: "Pay nín", ph: "Pay nín", pct: 80 },
+      { vi: "Đẹp lắm", native: "Ngám lăng", ph: "Ngám lăng", pct: 50 }
+    ],
+    patterns: [
+      { vi: "Bạn đi đâu đấy?", native: "Chạ pay tớ?", ph: "Chạ pay tớ?", pct: 70 },
+      { vi: "Ăn cơm chưa?", native: "Kin khẩu bấu?", ph: "Kin khẩu bấu?", pct: 90 }
+    ],
+    market: [
+      { vi: "Mật ong rừng", native: "Nặm tố hóng", ph: "Nặm tố hóng", pct: 65 }
+    ]
+  },
+  'dao': {
+    dict: {
+      "xin chào": "Nhạ ho / Chào múa",
+      "bao nhiêu tiền": "Tổn búa đuổng",
+      "cái này bao nhiêu tiền": "Nay tổn búa đuổng",
+      "đắt quá": "Phết lăng",
+      "cảm ơn": "Chà mơn / Thừa mơn",
+      "gà bản": "Tsiêu kẹo",
+      "gạo nếp tú lệ": "Mạt nếp tú lệ",
+      "chợ phiên": "Chợ hanh",
+      "tôi muốn mua cái này": "Yế búa mại nay",
+      "đường lên bản xa không": "Kiêu khửn bản go bấu"
+    },
+    chips: [
+      { vi: "Xin chào", native: "Nhạ ho" },
+      { vi: "Cái này bao nhiêu tiền", native: "Nay tổn búa đuổng" },
+      { vi: "Bớt chút được không", native: "Tổn búa thấu tả bấu" },
+      { vi: "Cảm ơn nhiều", native: "Chà mơn lăng" }
+    ],
+    ocr: {
+      input: "NÔNG SẢN SẠCH TÂY BẮC",
+      output: "Nông sản sạch Tây Bắc\n(Dữ liệu hệ thống Dao Tuyển)"
+    },
+    audio: {
+      text: "Tôi muốn mua con gà bản này",
+      result: "Yế búa mại nay tsiêu kẹo"
+    },
+    vocab: [
+      { vi: "Cái nhà", native: "Biêu múa", ph: "Biêu múa", pct: 60 },
+      { vi: "Uống rượu", native: "Hớp tấu", ph: "Hớp tấu", pct: 85 }
+    ],
+    patterns: [
+      { vi: "Khu vực này ở đâu?", native: "Nay tớ lầu?", ph: "Nay tớ lầu?", pct: 40 }
+    ],
+    market: [
+      { vi: "Thuốc nam bí truyền", native: "Quán tía thuốc", ph: "Quán tía thuốc", pct: 90 }
+    ]
+  },
+  'tay': {
+    dict: {
+      "xin chào": "Kính chào / Chào pỉ noong",
+      "bao nhiêu tiền": "Cỉ nờ tiền",
+      "cái này bao nhiêu tiền": "An nị cỉ nờ tiền",
+      "đắt quá": "Cạ đắt lăng",
+      "cảm ơn": "Chôm mơn / Khắp mơn",
+      "gà bản": "Cai bản",
+      "gạo nếp tú lệ": "Khẩu nác tú lệ",
+      "chợ phiên": "Chợ póng",
+      "tôi muốn mua cái này": "Hầu bấu mua an nị",
+      "đường lên bản xa không": "Tang pay bản cài bấu"
+    },
+    chips: [
+      { vi: "Chào anh em", native: "Chào pỉ noong" },
+      { vi: "An nị cỉ nờ tiền", native: "Cái này bao nhiêu tiền" },
+      { vi: "Đắt quá rồi đó", native: "Cạ đắt lăng loong" },
+      { vi: "Cảm ơn rất nhiều", native: "Chôm mơn pỉ noong" }
+    ],
+    ocr: {
+      input: "NÔNG SẢN SẠCH TÂY BẮC",
+      output: "Khẩu phắc sạch Tây Bắc\n(Đặc sản số hóa tiếng Tày)"
+    },
+    audio: {
+      text: "Tôi muốn mua con gà bản này",
+      result: "Hầu bấu mua an nị cai bản"
+    },
+    vocab: [
+      { vi: "Trâu bò", native: "Quai túc", ph: "Quai túc", pct: 75 },
+      { vi: "Bánh chưng đen", native: "Khẩu tôm đăm", ph: "Khẩu tôm đăm", pct: 90 }
+    ],
+    patterns: [
+      { vi: "Hôm nay vui quá", native: "Vằn nị muôn lăng", ph: "Vằn nị muôn lăng", pct: 80 }
+    ],
+    market: [
+      { vi: "Nông sản sạch bản làng", native: "Khẩu phắc sạch bản", ph: "Khẩu phắc sạch bản", pct: 85 }
+    ]
+  },
+  'muong': {
+    dict: {
+      "xin chào": "Chào pa / Chào mế",
+      "bao nhiêu tiền": "Mấy mớ khả tiền",
+      "cái này bao nhiêu tiền": "Cái nảy mấy mớ khả tiền",
+      "đắt quá": "Mắc lăng / Đắt hoang",
+      "cảm ơn": "Mơn pa / Cảm mơn",
+      "gà bản": "Cà bản",
+      "gạo nếp tú lệ": "Cấu nếp tú lệ",
+      "chợ phiên": "Chợ rọng",
+      "tôi muốn mua cái này": "Khả bấu kại cái nảy",
+      "đường lên bản xa không": "Tang khố bản khày kại bấu"
+    },
+    chips: [
+      { vi: "Xin chào cả nhà", native: "Chào pa cả nhà" },
+      { vi: "Cái nảy mấy mớ khả tiền", native: "Cái này bao nhiêu tiền" },
+      { vi: "Mắc quá bớt đi", native: "Mắc lăng bớt hoang" },
+      { vi: "Cảm mơn nhiều", native: "Cảm mơn hoang pa" }
+    ],
+    ocr: {
+      input: "NÔNG SẢN SẠCH TÂY BẮC",
+      output: "Cấu vật sạch Tây Bắc\n(Bản dịch chuẩn ngữ hệ Mường)"
+    },
+    audio: {
+      text: "Tôi muốn mua con gà bản này",
+      result: "Khả bấu kại cái nảy cà bản"
+    },
+    vocab: [
+      { vi: "Cây tre", native: "Cây bương", ph: "Cây bương", pct: 60 },
+      { vi: "Uống nước", native: "Khả nác", ph: "Khả nác", pct: 85 }
+    ],
+    patterns: [
+      { vi: "Đi đâu về đấy?", native: "Pay tớ khố về?", ph: "Pay tớ khố về?", pct: 70 }
+    ],
+    market: [
+      { vi: "Thịt lợn mán", native: "Thịt cúi mán", ph: "Thịt cúi mán", pct: 90 }
+    ]
+  }
+};
+
+const communityPosts = [
+  { name: "Vàng A Thào", lang: "H'Mông", avatar: "VT", color: "#1b4d3e", badge: "Trưởng bản", time: "2 giờ trước", body: "Sơ lù tơ bưu này nhông xông jông lỳ pỉ noong ơi! Mông blê khuô hệ!", trans: "Chợ phiên hôm nay có rất nhiều nông sản tươi ngon anh em ơi! Ghé qua ăn cơm xin chào!" },
+  { name: "Lò Thị Mai", lang: "Thái (Đen)", avatar: "LM", color: "#c9502a", badge: "Hợp tác xã", time: "5 giờ trước", body: "Khẩu nịu tú lệ vằn nị ngám lăng, an nị thầu đà pỉ noong mua hảnh.", trans: "Gạo nếp tú lệ ngày hôm nay rất là đẹp, cái này bao nhiêu tiền anh em chọn mua giúp." },
+  { name: "Triệu Chán Tình", lang: "Dao", avatar: "TT", color: "#c9962a", badge: "Thành viên", time: "1 ngày trước", body: "Nay tsiêu kẹo phết lăng, thấu tả bấu tổn búa mại nay chà mơn.", trans: "Con gà bản này đắt quá, bớt một chút được không để tôi mua, xin cảm ơn nhiều." }
+];
+
+// 2. BIẾN QUẢN LÝ TRẠNG THÁI TOÀN CỤC
+let currentLang = 'hmong';
+let currentDirection = 'vi2native'; // vi2native hoặc native2vi
+let isRecording = false;
+
+// 3. KHỞI TẠO HỆ THỐNG GIAO DIỆN KHI WEB LOAD
+window.addEventListener('DOMContentLoaded', () => {
+  renderLangPills();
+  loadLanguageData();
+  renderCommunityFeed();
+  renderAboutShowcase();
+});
+
+// Hàm chuyển trang chính không bị lỗi click đè
+function goPage(pageId, btnElement) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(`page-${pageId}`).classList.add('active');
+  
+  if(btnElement && btnElement.classList.contains('nav-tab')) {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    btnElement.classList.add('active');
+  }
+  window.scrollTo(0,0);
+}
+
+// Khởi tạo các viên thuốc cấu hình ngôn ngữ
+function renderLangPills() {
+  const homeContainer = document.getElementById('home-lang-pills');
+  const translateContainer = document.getElementById('t-lang-pills');
+  const learnLangContainer = document.getElementById('learn-lang-row');
+  
+  homeContainer.innerHTML = '';
+  translateContainer.innerHTML = '';
+  learnLangContainer.innerHTML = '';
+
+  languages.forEach(lang => {
+    // Render cho trang chủ
+    let p1 = document.createElement('button');
+    p1.className = `lang-pill-btn ${lang.id === currentLang ? 'active' : ''}`;
+    p1.innerHTML = `<span class="lpb-emoji">${lang.emoji}</span><div><span class="lpb-name">${lang.name} <small class="lpb-region">${lang.native}</small></span></div>`;
+    p1.onclick = () => { selectLang(lang.id); goPage('translate', document.querySelectorAll('.nav-tab')[1]); };
+    homeContainer.appendChild(p1);
+
+    // Render cho bộ dịch
+    let p2 = document.createElement('button');
+    p2.className = `lang-pill-btn ${lang.id === currentLang ? 'active' : ''}`;
+    p2.id = `pill-t-${lang.id}`;
+    p2.innerHTML = `<span class="lpb-emoji">${lang.emoji}</span><div><span class="lpb-name">${lang.name}</span></div>`;
+    p2.onclick = () => selectLang(lang.id);
+    translateContainer.appendChild(p2);
+
+    // Render cho trang học tập
+    let p3 = document.createElement('button');
+    p3.className = `ll-btn ${lang.id === currentLang ? 'active' : ''}`;
+    p3.id = `pill-l-${lang.id}`;
+    p3.innerText = `${lang.emoji} Tiếng ${lang.name}`;
+    p3.onclick = () => { selectLang(lang.id); loadLanguageData(); };
+    learnLangContainer.appendChild(p3);
+  });
+}
+
+// Cập nhật cấu hình ngôn ngữ làm việc hiện tại
+function selectLang(langId) {
+  currentLang = langId;
+  languages.forEach(l => {
+    const pTranslate = document.getElementById(`pill-t-${l.id}`);
+    const pLearn = document.getElementById(`pill-l-${l.id}`);
+    if(pTranslate) pTranslate.classList.toggle('active', l.id === langId);
+    if(pLearn) pLearn.classList.toggle('active', l.id === langId);
+  });
+  
+  const selectedLangName = languages.find(l => l.id === langId).name;
+  document.getElementById('tgt-name').innerText = selectedLangName;
+  
+  // Reset view và tải kho dữ liệu tương ứng
+  document.getElementById('t-input').value = '';
+  document.getElementById('t-output').innerText = 'Bản dịch ngôn ngữ bản địa sẽ hiển thị tại đây...';
+  document.getElementById('t-output').classList.remove('has');
+  document.getElementById('char-count').innerText = '0 / 500';
+  
+  loadLanguageData();
+}
+
+// Thay đổi tab chức năng trong bộ dịch (Văn bản / Giọng nói / Hình ảnh)
+function setMode(mode, btn) {
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.input-mode').forEach(m => m.classList.remove('active'));
+  
+  btn.classList.add('active');
+  document.getElementById(`mode-${mode}`).classList.add('active');
+}
+
+// Xử lý đảo chiều dịch thuật (Kinh -> Bản địa & Ngược lại)
+function swapDir() {
+  const srcLabel = document.getElementById('src-title-label');
+  const tgtLabelName = document.getElementById('tgt-name');
+  const inputArea = document.getElementById('t-input');
+  const outputArea = document.getElementById('t-output');
+  
+  const currentLangObj = languages.find(l => l.id === currentLang);
+
+  if (currentDirection === 'vi2native') {
+    currentDirection = 'native2vi';
+    srcLabel.innerHTML = `<div class="t-lang-dot" style="background:#c9502a;"></div> Tiếng ${currentLangObj.name}`;
+    tgtLabelName.innerText = "Tiếng Phổ thông (Kinh)";
+    inputArea.placeholder = `Nhập hoặc dán văn bản tiếng ${currentLangObj.name}...`;
+  } else {
+    currentDirection = 'vi2native';
+    srcLabel.innerHTML = `<div class="t-lang-dot" style="background:#1b4d3e;"></div> Tiếng Phổ thông (Kinh)`;
+    tgtLabelName.innerText = currentLangObj.name;
+    inputArea.placeholder = "Nhập từ hoặc câu cần biên dịch giao tiếp...";
+  }
+  
+  inputArea.value = '';
+  outputArea.innerText = 'Bản dịch kết quả hiển thị tại đây...';
+  outputArea.classList.remove('has');
+  updateCount();
+}
+
+function updateCount() {
+  let len = document.getElementById('t-input').value.length;
+  document.getElementById('char-count').innerText = `${len} / 500`;
+}
+
+// 4. LÕI XỬ LÝ CHỨC NĂNG DỊCH THUẬT VĂN BẢN (TEXT TRANSLATE)
+function doTextTranslate() {
+  const input = document.getElementById('t-input').value.trim();
+  const outputBox = document.getElementById('t-output');
+  const loader = document.getElementById('loading-text');
+
+  if(!input) {
+    outputBox.innerText = 'Vui lòng điền nội dung cần dịch để hệ thống AI phân tích.';
+    outputBox.classList.remove('has');
+    return;
+  }
+
+  loader.classList.add('show');
+  outputBox.innerText = 'Đang giải mã ngữ nghĩa...';
+
+  setTimeout(() => {
+    loader.classList.remove('show');
+    let cleanInput = input.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"");
+    let targetDB = translationDB[currentLang].dict;
+    let result = "";
+
+    if (currentDirection === 'vi2native') {
+      result = targetDB[cleanInput] || `Hệ thống AI đang học cấu trúc: "${input}"\nGợi ý: Thử từ "xin chào", "bao nhiêu tiền", "đắt quá", "gà bản".`;
+    } else {
+      // Tìm ngược từ từ điển bản địa sang tiếng Kinh
+      let foundVi = Object.keys(targetDB).find(key => targetDB[key].toLowerCase() === cleanInput);
+      result = foundVi ? foundVi.toUpperCase() : `AI Decoder chưa tìm thấy nghĩa tương thích gốc của từ "${input}".`;
+    }
+
+    outputBox.innerText = result;
+    outputBox.classList.add('has');
+  }, 600);
+}
+
+// Điền nhanh câu mẫu vào ô input khi click chip
+function inputPhrase(viText, nativeText) {
+  const inputArea = document.getElementById('t-input');
+  if (currentDirection === 'vi2native') {
+    inputArea.value = viText;
+  } else {
+    inputArea.value = nativeText;
+  }
+  updateCount();
+  doTextTranslate();
+}
+
+// Giả lập đọc phát âm thanh mẫu giọng đọc AI
+function speakOutput() {
+  const outText = document.getElementById('t-output').innerText;
+  alert(`🔊 Chức năng mô phỏng âm thanh Voicera:\nĐang phát giọng đọc trí tuệ nhân tạo mẫu hệ bản địa cho câu: "${outText}"`);
+}
+
+function copyOutput() {
+  const outText = document.getElementById('t-output').innerText;
+  navigator.clipboard.writeText(outText);
+  alert("📋 Đã sao chép bản dịch vào bộ nhớ tạm thành công!");
+}
+
+// Khả năng thêm từ vựng mới vào sổ tay học tập của riêng người dùng
+function savePhrase() {
+  const input = document.getElementById('t-input').value.trim();
+  const output = document.getElementById('t-output').innerText;
+
+  if(!input || output.startsWith('Bản dịch') || output.startsWith('Hệ thống AI')) {
+    alert("Không có dữ liệu dịch hợp lệ để lưu trữ!");
+    return;
+  }
+
+  let newWord = {
+    vi: currentDirection === 'vi2native' ? input : output,
+    native: currentDirection === 'vi2native' ? output : input,
+    ph: "Phát âm hệ thống",
+    pct: 100
+  };
+
+  translationDB[currentLang].vocab.unshift(newWord);
+  loadLanguageData();
+  alert("🔖 Đã lưu cụm từ này vào cấu trúc tab Học Tập của bạn!");
+}
+
+// 5. LÕI XỬ LÝ DỊCH GIỌNG NÓI (VOICE TRANSLATE)
+function toggleVoice() {
+  const btn = document.getElementById('voice-btn');
+  const label = document.getElementById('voice-label');
+  const loader = document.getElementById('loading-voice');
+  const transcript = document.getElementById('voice-transcript');
+  const resultBox = document.getElementById('voice-result');
+
+  if(!isRecording) {
+    // Bắt đầu thu âm giả lập
+    isRecording = true;
+    btn.classList.add('recording');
+    label.innerText = "Đang lắng nghe âm thanh bản địa... Nói ngay!";
+    transcript.style.display = 'none';
+    resultBox.classList.remove('show');
+    document.getElementById('voice-translate-btn').style.display = 'none';
+  } else {
+    // Dừng thu âm và tính toán OCR sóng âm
+    isRecording = false;
+    btn.classList.remove('recording');
+    label.innerText = "Đã thu xong tệp âm thanh";
+    loader.classList.add('show');
+
+    setTimeout(() => {
+      loader.classList.remove('show');
+      transcript.style.display = 'block';
+      let defaultVoiceData = translationDB[currentLang].audio;
+      transcript.innerHTML = `<strong>🎙️ Văn bản âm thanh nhận dạng được (Tiếng Kinh):</strong> "${defaultVoiceData.text}"`;
+      document.getElementById('voice-translate-btn').style.display = 'inline-flex';
+    }, 1000);
+  }
+}
+
+function triggerVoiceSample(sampleText) {
+  if (isRecording) return;
+  const label = document.getElementById('voice-label');
+  const transcript = document.getElementById('voice-transcript');
+  const resultBox = document.getElementById('voice-result');
+  
+  label.innerText = "Đã xử lý file mẫu thành công";
+  transcript.style.display = 'block';
+  transcript.innerHTML = `<strong>🎙️ Câu mẫu thử giọng đưa vào hệ thống:</strong> "${sampleText}"`;
+  resultBox.classList.remove('show');
+  document.getElementById('voice-translate-btn').style.display = 'inline-flex';
+}
+
+function doVoiceTranslate() {
+  const resultBox = document.getElementById('voice-result');
+  let defaultVoiceData = translationDB[currentLang].audio;
+  
+  resultBox.className = "voice-result show";
+  resultBox.innerHTML = `<strong>🌐 Kết quả dịch thuật AI tinh chỉnh:</strong><br><span style="font-size:16px; color:var(--ink);">${defaultVoiceData.result}</span>`;
+}
+
+function clearVoice() {
+  isRecording = false;
+  document.getElementById('voice-btn').className = "voice-btn";
+  document.getElementById('voice-label').innerText = "Nhấn để nói";
+  document.getElementById('voice-transcript').style.display = 'none';
+  document.getElementById('voice-result').classList.remove('show');
+  document.getElementById('voice-translate-btn').style.display = 'none';
+  document.getElementById('loading-voice').classList.remove('show');
+}
+
+// 6. LÕI XỬ LÝ NHẬN DIỆN VĂN BẢN TRÊN HÌNH ẢNH (IMAGE OCR)
+function handleImage(inputElement) {
+  const file = inputElement.files[0];
+  if(!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    document.getElementById('image-drop').style.display = 'none';
+    const wrap = document.getElementById('img-preview-wrap');
+    wrap.classList.add('show');
+    document.getElementById('img-preview').src = e.target.result;
+    
+    // Chạy thanh tải giả lập thuật toán quét ảnh OCR
+    const imgLoader = document.getElementById('loading-image');
+    const extractedBox = document.getElementById('img-extracted');
+    const transBox = document.getElementById('img-translated');
+    
+    imgLoader.classList.add('show');
+    extractedBox.style.display = 'none';
+    transBox.classList.remove('show');
+    document.getElementById('img-actions').style.display = 'none';
+
+    setTimeout(() => {
+      imgLoader.classList.remove('show');
+      extractedBox.style.display = 'block';
+      document.getElementById('img-extracted-text').innerText = translationDB[currentLang].ocr.input;
+      document.getElementById('img-actions').style.display = 'flex';
+    }, 1200);
+  };
+  reader.readAsDataURL(file);
+}
+
+function doImageTranslate() {
+  const transBox = document.getElementById('img-translated');
+  const transText = document.getElementById('img-translated-text');
+  
+  transBox.classList.add('show');
+  transText.innerText = translationDB[currentLang].ocr.output;
+}
+
+function resetImage() {
+  document.getElementById('image-drop').style.display = 'block';
+  document.getElementById('img-preview-wrap').className = "image-preview-wrap";
+  document.getElementById('img-input').value = "";
+  document.getElementById('img-actions').style.display = 'none';
+}
+
+// 7. TẢI VÀ ĐỒNG BỘ TOÀN BỘ KHO DỮ LIỆU SỔ TAY THEO TỪNG TIẾNG DÂN TỘC
+function loadLanguageData() {
+  const currentDB = translationDB[currentLang];
+  
+  // Nạp gợi ý nhanh ở trang chủ dịch thuật
+  const chipsGrid = document.getElementById('phrase-chips');
+  const voiceChipsGrid = document.getElementById('voice-chips');
+  chipsGrid.innerHTML = '';
+  voiceChipsGrid.innerHTML = '';
+
+  currentDB.chips.forEach(c => {
+    let card = document.createElement('div');
+    card.className = 'chip-card';
+    card.innerHTML = `<div class="chip-vi">${c.vi}</div><div class="chip-native">${c.native}</div>`;
+    card.onclick = () => inputPhrase(c.vi, c.native);
+    chipsGrid.appendChild(card);
+  });
+
+  // Nạp gợi ý nhanh cho tab giọng nói
+  const voiceSamples = ["Tôi muốn mua gạo nếp", "Bán cho tôi con gà này", "Cái này bao nhiêu tiền", "Đường lên trung tâm xa không"];
+  voiceSamples.forEach(sample => {
+    let card = document.createElement('div');
+    card.className = 'chip-card';
+    card.innerHTML = `<div class="chip-vi" style="margin-bottom:0;">🗣️ "${sample}"</div>`;
+    card.onclick = () => triggerVoiceSample(sample);
+    voiceChipsGrid.appendChild(card);
+  });
+
+  // Nạp dữ liệu học tập tự động
+  const vList = document.getElementById('word-list');
+  const pList = document.getElementById('pattern-list');
+  const mList = document.getElementById('market-list');
+  
+  vList.innerHTML = '';
+  pList.innerHTML = '';
+  mList.innerHTML = '';
+
+  // Render danh sách Từ vựng học tập
+  currentDB.vocab.forEach(v => {
+    vList.appendChild(createWordCard(v.vi, v.native, v.ph, v.pct, true));
+  });
+
+  // Render danh sách mẫu câu cấu trúc
+  if(currentDB.patterns) {
+    currentDB.patterns.forEach(p => {
+      pList.appendChild(createWordCard(p.vi, p.native, p.ph, p.pct, false));
+    });
+  } else {
+    pList.innerHTML = '<div style="color:var(--ink3); font-size:14px; text-align:center; padding:20px;">Dữ liệu cấu trúc câu đang được tối ưu hóa...</div>';
+  }
+
+  // Render danh sách mua bán
+  if(currentDB.market) {
+    currentDB.market.forEach(m => {
+      mList.appendChild(createWordCard(m.vi, m.native, m.ph, m.pct, false));
+    });
+  } else {
+    mList.innerHTML = '<div style="color:var(--ink3); font-size:14px; text-align:center; padding:20px;">Dữ liệu mua bán thương mại đang được đồng bộ...</div>';
+  }
+
+  // Trigger kích hoạt thanh tiến độ chạy hoạt họa mượt mà
+  setTimeout(() => {
+    document.querySelectorAll('.wc-bar-fill').forEach(bar => {
+      bar.style.width = bar.getAttribute('data-width') + '%';
+    });
+  }, 100);
+}
+
+function createWordCard(vi, native, ph, pct, isNew) {
+  let card = document.createElement('div');
+  card.className = 'word-card';
+  card.innerHTML = `
+    <div>
+      ${isNew ? '<span class="new-tag">Mới học</span>' : ''}
+      <div class="wc-ki">${vi}</div>
+      <div class="wc-native">👉 ${native}</div>
+      <div class="wc-ph">${ph}</div>
+    </div>
+    <div class="wc-uses">
+      <div>Độ nhớ</div>
+      <div style="font-weight:700; color:var(--moss); font-size:13px;">${pct}%</div>
+      <div class="wc-bar"><div class="wc-bar-fill" data-width="${pct}"></div></div>
+    </div>
+  `;
+  return card;
+}
+
+function switchLearn(target, btn) {
+  document.querySelectorAll('.l-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  
+  document.getElementById('lp-vocab').style.display = target === 'vocab' ? 'block' : 'none';
+  document.getElementById('lp-patterns').style.display = target === 'patterns' ? 'block' : 'none';
+  document.getElementById('lp-market').style.display = target === 'market' ? 'block' : 'none';
+}
+
+// 8. ĐỒNG BỘ BẢNG TIN CỘNG ĐỒNG BẢN LÀNG TÂY BẮC
+function renderCommunityFeed() {
+  const feed = document.getElementById('comm-feed');
+  feed.innerHTML = '';
+  communityPosts.forEach(post => {
+    let pCard = document.createElement('div');
+    pCard.className = 'post';
+    pCard.innerHTML = `
+      <div class="post-top">
+        <div class="avatar" style="background:${post.color}">${post.avatar}</div>
+        <div>
+          <div class="post-name">${post.name} <span class="post-badge">${post.badge}</span></div>
+          <div class="post-info">Tiếng dân tộc: ${post.lang} · ${post.time}</div>
+        </div>
+      </div>
+      <div class="post-body">${post.body}</div>
+      <div class="post-trans"><strong>Bản dịch tự động bởi Voicera AI:</strong><br>${post.trans}</div>
+      <div class="post-acts">
+        <button class="post-act" onclick="alert('Đã lưu bài viết văn hóa vùng cao này!')">❤️ Thích</button>
+        <button class="post-act" onclick="alert('Tính năng bình luận cộng đồng đang mở rộng!')">💬 Thảo luận</button>
+      </div>
+    `;
+    feed.appendChild(pCard);
+  });
+}
+
+// 9. HIỂN THỊ KHO DỮ LIỆU ĐỘ PHỦ NGÔN NGỮ Ở TRANG CHỦ GIỚI THIỆU KHÁI QUÁT APP
+function renderAboutShowcase() {
+  const container = document.getElementById('about-lang-showcase');
+  container.innerHTML = '';
+  languages.forEach(l => {
+    let row = document.createElement('div');
+    row.className = 'ls-row';
+    row.innerHTML = `
+      <span class="ls-emoji">${l.emoji}</span>
+      <div>
+        <div class="ls-name">Tiếng ${l.name} (${l.native})</div>
+        <div class="ls-info">Vùng phân bổ chính: ${l.region}</div>
+      </div>
+      <span class="ls-count">${l.count}</span>
+    `;
+    container.appendChild(row);
+  });
+}
+</script>
+</body>
+</html>
